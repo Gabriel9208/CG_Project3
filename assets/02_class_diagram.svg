@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1100" viewBox="0 0 1200 1100" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="diamond" viewBox="0 0 12 12" refX="0" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 6L6 0L12 6L6 12Z" fill="#333" stroke="#333" stroke-width="0.5"/>
+    </marker>
+    <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#999" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="1100" fill="#fafafa" rx="8"/>
+  <text x="600" y="36" text-anchor="middle" font-size="20" font-weight="600" fill="#222">Class Diagram</text>
+
+  <!-- ===== LEGEND ===== -->
+  <rect x="870" y="52" width="310" height="90" rx="6" fill="#f8f8f8" stroke="#ccc" stroke-width="0.5"/>
+  <text x="886" y="72" font-size="11" font-weight="600" fill="#444">Legend</text>
+  <line x1="886" y1="84" x2="920" y2="84" stroke="#333" stroke-width="1.5" marker-start="url(#diamond)"/>
+  <text x="926" y="88" font-size="10" fill="#666">Composition (owns)</text>
+  <line x1="886" y1="104" x2="920" y2="104" stroke="#555" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="926" y="108" font-size="10" fill="#666">Reference</text>
+  <line x1="886" y1="124" x2="920" y2="124" stroke="#999" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#open-arrow)"/>
+  <text x="926" y="128" font-size="10" fill="#666">Dependency (uses)</text>
+
+  <!-- ===== APP ===== -->
+  <rect x="350" y="56" width="280" height="180" rx="8" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
+  <rect x="350" y="56" width="280" height="28" rx="8" fill="#85b7eb" stroke="#185fa5" stroke-width="1"/>
+  <rect x="350" y="76" width="280" height="8" fill="#85b7eb" stroke="none"/>
+  <text x="490" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#042c53">App</text>
+  <line x1="350" y1="90" x2="630" y2="90" stroke="#185fa5" stroke-width="0.5"/>
+  <text x="362" y="106" font-size="10" fill="#0c447c">- mainScene: MainScene*</text>
+  <text x="362" y="120" font-size="10" fill="#0c447c">- gui: GUI*</text>
+  <text x="362" y="134" font-size="10" fill="#0c447c">- patch: Patch*</text>
+  <text x="362" y="148" font-size="10" fill="#0c447c">- convexWindow: ConvexWindow*</text>
+  <line x1="350" y1="156" x2="630" y2="156" stroke="#185fa5" stroke-width="0.5"/>
+  <text x="362" y="172" font-size="10" fill="#0c447c">+ initialize(): bool</text>
+  <text x="362" y="186" font-size="10" fill="#0c447c">+ loop() / terminate()</text>
+  <text x="362" y="200" font-size="10" fill="#0c447c">+ chooseFace(GLFWwindow*)</text>
+  <text x="362" y="214" font-size="10" fill="#0c447c">+ resizeWindow(uint, uint)</text>
+
+  <!-- ===== MainScene ===== -->
+  <rect x="60" y="310" width="260" height="160" rx="8" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
+  <rect x="60" y="310" width="260" height="28" rx="8" fill="#85b7eb" stroke="#185fa5" stroke-width="1"/>
+  <rect x="60" y="330" width="260" height="8" fill="#85b7eb" stroke="none"/>
+  <text x="190" y="330" text-anchor="middle" font-size="13" font-weight="700" fill="#042c53">MainScene</text>
+  <line x1="60" y1="344" x2="320" y2="344" stroke="#185fa5" stroke-width="0.5"/>
+  <text x="72" y="360" font-size="10" fill="#0c447c">- camera: Camera</text>
+  <text x="72" y="374" font-size="10" fill="#0c447c">- mesh: MyMesh*</text>
+  <text x="72" y="388" font-size="10" fill="#0c447c">- program: GraphicShader</text>
+  <line x1="60" y1="396" x2="320" y2="396" stroke="#185fa5" stroke-width="0.5"/>
+  <text x="72" y="412" font-size="10" fill="#0c447c">+ Initialize(int, int): bool</text>
+  <text x="72" y="426" font-size="10" fill="#0c447c">+ Render(...)</text>
+  <text x="72" y="440" font-size="10" fill="#0c447c">+ getCamera() / getMesh()</text>
+
+  <!-- ===== Camera ===== -->
+  <rect x="60" y="530" width="260" height="144" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1"/>
+  <rect x="60" y="530" width="260" height="28" rx="8" fill="#9fe1cb" stroke="#0f6e56" stroke-width="1"/>
+  <rect x="60" y="550" width="260" height="8" fill="#9fe1cb" stroke="none"/>
+  <text x="190" y="550" text-anchor="middle" font-size="13" font-weight="700" fill="#04342c">Camera</text>
+  <line x1="60" y1="564" x2="320" y2="564" stroke="#0f6e56" stroke-width="0.5"/>
+  <text x="72" y="580" font-size="10" fill="#085041">- projection, view: mat4</text>
+  <text x="72" y="594" font-size="10" fill="#085041">- pos, target, up: vec3</text>
+  <text x="72" y="608" font-size="10" fill="#085041">- fov, aspect, clipNear, clipFar</text>
+  <line x1="60" y1="616" x2="320" y2="616" stroke="#0f6e56" stroke-width="0.5"/>
+  <text x="72" y="632" font-size="10" fill="#085041">+ LookAt() / rotateAround()</text>
+  <text x="72" y="646" font-size="10" fill="#085041">+ flatTranslate() / zoom()</text>
+
+  <!-- ===== MyMesh ===== -->
+  <rect x="60" y="730" width="260" height="162" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="1"/>
+  <rect x="60" y="730" width="260" height="28" rx="8" fill="#afa9ec" stroke="#534ab7" stroke-width="1"/>
+  <rect x="60" y="750" width="260" height="8" fill="#afa9ec" stroke="none"/>
+  <text x="190" y="750" text-anchor="middle" font-size="13" font-weight="700" fill="#26215c">MyMesh</text>
+  <text x="190" y="764" text-anchor="middle" font-size="9" fill="#3c3489">«TriMesh_ArrayKernelT»</text>
+  <line x1="60" y1="772" x2="320" y2="772" stroke="#534ab7" stroke-width="0.5"/>
+  <text x="72" y="788" font-size="10" fill="#3c3489">- sVAO, wVAO, fVAO: VAO</text>
+  <text x="72" y="802" font-size="10" fill="#3c3489">- programPhong, programLine...</text>
+  <text x="72" y="816" font-size="10" fill="#3c3489">- uintFaceIDTexture, fFBO</text>
+  <line x1="60" y1="824" x2="320" y2="824" stroke="#534ab7" stroke-width="0.5"/>
+  <text x="72" y="840" font-size="10" fill="#3c3489">+ LoadFromFile(): bool</text>
+  <text x="72" y="854" font-size="10" fill="#3c3489">+ Render(mat4, mat4, int)</text>
+  <text x="72" y="868" font-size="10" fill="#3c3489">+ setWVBOcSubData()</text>
+  <text x="72" y="882" font-size="10" fill="#3c3489">+ resizeTextureRBO()</text>
+
+  <!-- ===== GUI ===== -->
+  <rect x="380" y="310" width="240" height="144" rx="8" fill="#faeeda" stroke="#854f0b" stroke-width="1"/>
+  <rect x="380" y="310" width="240" height="28" rx="8" fill="#fac775" stroke="#854f0b" stroke-width="1"/>
+  <rect x="380" y="330" width="240" height="8" fill="#fac775" stroke="none"/>
+  <text x="500" y="330" text-anchor="middle" font-size="13" font-weight="700" fill="#412402">GUI</text>
+  <line x1="380" y1="344" x2="620" y2="344" stroke="#854f0b" stroke-width="0.5"/>
+  <text x="392" y="360" font-size="10" fill="#633806">- scene: MainScene*</text>
+  <text x="392" y="374" font-size="10" fill="#633806">- currentTexture: string</text>
+  <text x="392" y="388" font-size="10" fill="#633806">- mode: int</text>
+  <line x1="380" y1="396" x2="620" y2="396" stroke="#854f0b" stroke-width="0.5"/>
+  <text x="392" y="412" font-size="10" fill="#633806">+ render() / terminate()</text>
+  <text x="392" y="426" font-size="10" fill="#633806">+ getCurrentTexture(): string</text>
+  <text x="392" y="440" font-size="10" fill="#633806">- galleryPanel() / texturePanel()</text>
+
+  <!-- ===== Patch ===== -->
+  <rect x="680" y="310" width="240" height="160" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1"/>
+  <rect x="680" y="310" width="240" height="28" rx="8" fill="#9fe1cb" stroke="#0f6e56" stroke-width="1"/>
+  <rect x="680" y="330" width="240" height="8" fill="#9fe1cb" stroke="none"/>
+  <text x="800" y="330" text-anchor="middle" font-size="13" font-weight="700" fill="#04342c">Patch</text>
+  <line x1="680" y1="344" x2="920" y2="344" stroke="#0f6e56" stroke-width="0.5"/>
+  <text x="692" y="360" font-size="10" fill="#085041">- faces: set&lt;FaceHandle&gt;</text>
+  <text x="692" y="374" font-size="10" fill="#085041">- edges: set&lt;EdgeHandle&gt;</text>
+  <text x="692" y="388" font-size="10" fill="#085041">- boundaryEdges: set&lt;EdgeHandle&gt;</text>
+  <text x="692" y="402" font-size="10" fill="#085041">- orderedBoundaryEdges: vector</text>
+  <line x1="680" y1="410" x2="920" y2="410" stroke="#0f6e56" stroke-width="0.5"/>
+  <text x="692" y="426" font-size="10" fill="#085041">+ init() / clear()</text>
+  <text x="692" y="440" font-size="10" fill="#085041">+ identifyBoundary()</text>
+  <text x="692" y="454" font-size="10" fill="#085041">+ generateOrderedBoundary()</text>
+
+  <!-- ===== ConvexWindow ===== -->
+  <rect x="950" y="310" width="230" height="144" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1"/>
+  <rect x="950" y="310" width="230" height="28" rx="8" fill="#9fe1cb" stroke="#0f6e56" stroke-width="1"/>
+  <rect x="950" y="330" width="230" height="8" fill="#9fe1cb" stroke="none"/>
+  <text x="1065" y="330" text-anchor="middle" font-size="13" font-weight="700" fill="#04342c">ConvexWindow</text>
+  <line x1="950" y1="344" x2="1180" y2="344" stroke="#0f6e56" stroke-width="0.5"/>
+  <text x="962" y="360" font-size="10" fill="#085041">- drawGraphProgram: GraphicShader</text>
+  <text x="962" y="374" font-size="10" fill="#085041">- texture: ColorTexture</text>
+  <text x="962" y="388" font-size="10" fill="#085041">- referenceMesh: MyMesh*</text>
+  <line x1="950" y1="396" x2="1180" y2="396" stroke="#0f6e56" stroke-width="0.5"/>
+  <text x="962" y="412" font-size="10" fill="#085041">+ Render(int, int)</text>
+  <text x="962" y="426" font-size="10" fill="#085041">+ updateGraph()</text>
+  <text x="962" y="440" font-size="10" fill="#085041">+ Resize(int, int)</text>
+
+  <!-- ===== SINGLETONS ===== -->
+  <!-- FacePicker -->
+  <rect x="400" y="560" width="240" height="140" rx="8" fill="#faece7" stroke="#993c1d" stroke-width="1"/>
+  <rect x="400" y="560" width="240" height="28" rx="8" fill="#f0997b" stroke="#993c1d" stroke-width="1"/>
+  <rect x="400" y="580" width="240" height="8" fill="#f0997b" stroke="none"/>
+  <text x="520" y="580" text-anchor="middle" font-size="13" font-weight="700" fill="#4a1b0c">FacePicker</text>
+  <text x="520" y="594" text-anchor="middle" font-size="9" fill="#712b13">«singleton»</text>
+  <line x1="400" y1="600" x2="640" y2="600" stroke="#993c1d" stroke-width="0.5"/>
+  <text x="412" y="616" font-size="10" fill="#712b13">- mesh: MyMesh*</text>
+  <text x="412" y="630" font-size="10" fill="#712b13">- pickedFaces: set&lt;uint&gt;</text>
+  <line x1="400" y1="638" x2="640" y2="638" stroke="#993c1d" stroke-width="0.5"/>
+  <text x="412" y="654" font-size="10" fill="#712b13">+ chooseFace() / chooseAllFace()</text>
+  <text x="412" y="668" font-size="10" fill="#712b13">+ clearPickedFaces()</text>
+  <text x="412" y="682" font-size="10" fill="#712b13">+ setRange(uint)</text>
+
+  <!-- TextureMapper -->
+  <rect x="400" y="740" width="260" height="140" rx="8" fill="#faece7" stroke="#993c1d" stroke-width="1"/>
+  <rect x="400" y="740" width="260" height="28" rx="8" fill="#f0997b" stroke="#993c1d" stroke-width="1"/>
+  <rect x="400" y="760" width="260" height="8" fill="#f0997b" stroke="none"/>
+  <text x="530" y="760" text-anchor="middle" font-size="13" font-weight="700" fill="#4a1b0c">TextureMapper</text>
+  <text x="530" y="774" text-anchor="middle" font-size="9" fill="#712b13">«singleton»</text>
+  <line x1="400" y1="780" x2="660" y2="780" stroke="#993c1d" stroke-width="0.5"/>
+  <text x="412" y="796" font-size="10" fill="#712b13">- allUV: map&lt;VH, Vec2d&gt;</text>
+  <text x="412" y="810" font-size="10" fill="#712b13">- uvCenter: Vec2d</text>
+  <line x1="400" y1="818" x2="660" y2="818" stroke="#993c1d" stroke-width="0.5"/>
+  <text x="412" y="834" font-size="10" fill="#712b13">+ Map(MyMesh*, ...)</text>
+  <text x="412" y="848" font-size="10" fill="#712b13">+ translate() / rotate() / scaling()</text>
+  <text x="412" y="862" font-size="10" fill="#712b13">+ getAllUVMap()</text>
+
+  <!-- TexturePainter -->
+  <rect x="700" y="560" width="260" height="156" rx="8" fill="#faece7" stroke="#993c1d" stroke-width="1"/>
+  <rect x="700" y="560" width="260" height="28" rx="8" fill="#f0997b" stroke="#993c1d" stroke-width="1"/>
+  <rect x="700" y="580" width="260" height="8" fill="#f0997b" stroke="none"/>
+  <text x="830" y="580" text-anchor="middle" font-size="13" font-weight="700" fill="#4a1b0c">TexturePainter</text>
+  <text x="830" y="594" text-anchor="middle" font-size="9" fill="#712b13">«singleton»</text>
+  <line x1="700" y1="600" x2="960" y2="600" stroke="#993c1d" stroke-width="0.5"/>
+  <text x="712" y="616" font-size="10" fill="#712b13">- program: GraphicShader*</text>
+  <text x="712" y="630" font-size="10" fill="#712b13">- currentTextureData: TextureData</text>
+  <text x="712" y="644" font-size="10" fill="#712b13">- saveTextureDatas: vector</text>
+  <line x1="700" y1="652" x2="960" y2="652" stroke="#993c1d" stroke-width="0.5"/>
+  <text x="712" y="668" font-size="10" fill="#712b13">+ update(string, MyMesh*)</text>
+  <text x="712" y="682" font-size="10" fill="#712b13">+ updateUV() / save()</text>
+  <text x="712" y="696" font-size="10" fill="#712b13">+ render(mat4, mat4)</text>
+
+  <!-- Gallery -->
+  <rect x="700" y="760" width="240" height="140" rx="8" fill="#fbeaf0" stroke="#993556" stroke-width="1"/>
+  <rect x="700" y="760" width="240" height="28" rx="8" fill="#ed93b1" stroke="#993556" stroke-width="1"/>
+  <rect x="700" y="780" width="240" height="8" fill="#ed93b1" stroke="none"/>
+  <text x="820" y="780" text-anchor="middle" font-size="13" font-weight="700" fill="#4b1528">Gallery</text>
+  <text x="820" y="794" text-anchor="middle" font-size="9" fill="#72243e">«singleton»</text>
+  <line x1="700" y1="800" x2="940" y2="800" stroke="#993556" stroke-width="0.5"/>
+  <text x="712" y="816" font-size="10" fill="#72243e">- styles: vector&lt;Style&gt;</text>
+  <text x="712" y="830" font-size="10" fill="#72243e">- nameIdxMap: map&lt;string, uint&gt;</text>
+  <line x1="700" y1="838" x2="940" y2="838" stroke="#993556" stroke-width="0.5"/>
+  <text x="712" y="854" font-size="10" fill="#72243e">+ registerStyle() / renderStyle()</text>
+  <text x="712" y="868" font-size="10" fill="#72243e">+ importFromFile() / exportToFile()</text>
+  <text x="712" y="882" font-size="10" fill="#72243e">+ getStyleList()</text>
+
+  <!-- TextureManager -->
+  <rect x="980" y="560" width="200" height="126" rx="8" fill="#fbeaf0" stroke="#993556" stroke-width="1"/>
+  <rect x="980" y="560" width="200" height="28" rx="8" fill="#ed93b1" stroke="#993556" stroke-width="1"/>
+  <rect x="980" y="580" width="200" height="8" fill="#ed93b1" stroke="none"/>
+  <text x="1080" y="580" text-anchor="middle" font-size="13" font-weight="700" fill="#4b1528">TextureManager</text>
+  <text x="1080" y="594" text-anchor="middle" font-size="9" fill="#72243e">«singleton»</text>
+  <line x1="980" y1="600" x2="1180" y2="600" stroke="#993556" stroke-width="0.5"/>
+  <text x="992" y="616" font-size="10" fill="#72243e">- textures: map&lt;string, Texture&gt;</text>
+  <text x="992" y="630" font-size="10" fill="#72243e">- nameList: vector&lt;string&gt;</text>
+  <line x1="980" y1="638" x2="1180" y2="638" stroke="#993556" stroke-width="0.5"/>
+  <text x="992" y="654" font-size="10" fill="#72243e">+ registerTexture()</text>
+  <text x="992" y="668" font-size="10" fill="#72243e">+ use(GLuint, string, string)</text>
+
+  <!-- ===== DATA STRUCTS ===== -->
+  <rect x="980" y="760" width="200" height="100" rx="8" fill="#f1efe8" stroke="#888780" stroke-width="1"/>
+  <rect x="980" y="760" width="200" height="28" rx="8" fill="#d3d1c7" stroke="#888780" stroke-width="1"/>
+  <rect x="980" y="780" width="200" height="8" fill="#d3d1c7" stroke="none"/>
+  <text x="1080" y="780" text-anchor="middle" font-size="13" font-weight="700" fill="#2c2c2a">Style</text>
+  <line x1="980" y1="794" x2="1180" y2="794" stroke="#888780" stroke-width="0.5"/>
+  <text x="992" y="810" font-size="10" fill="#444441">+ name: string</text>
+  <text x="992" y="824" font-size="10" fill="#444441">+ saveTextureDatas:</text>
+  <text x="1000" y="838" font-size="10" fill="#444441">  vector&lt;TextureData&gt;</text>
+
+  <rect x="980" y="900" width="200" height="100" rx="8" fill="#f1efe8" stroke="#888780" stroke-width="1"/>
+  <rect x="980" y="900" width="200" height="28" rx="8" fill="#d3d1c7" stroke="#888780" stroke-width="1"/>
+  <rect x="980" y="920" width="200" height="8" fill="#d3d1c7" stroke="none"/>
+  <text x="1080" y="920" text-anchor="middle" font-size="13" font-weight="700" fill="#2c2c2a">TextureData</text>
+  <line x1="980" y1="934" x2="1180" y2="934" stroke="#888780" stroke-width="0.5"/>
+  <text x="992" y="950" font-size="10" fill="#444441">+ textureName: string</text>
+  <text x="992" y="964" font-size="10" fill="#444441">+ positions: vector&lt;vec3&gt;</text>
+  <text x="992" y="978" font-size="10" fill="#444441">+ faceNormals / uvCoords</text>
+
+  <!-- ===== COMPOSITION ARROWS (filled diamond) ===== -->
+  <!-- App -> MainScene -->
+  <line x1="420" y1="236" x2="240" y2="310" stroke="#333" stroke-width="1.5" marker-start="url(#diamond)"/>
+  <!-- App -> GUI -->
+  <line x1="490" y1="236" x2="500" y2="310" stroke="#333" stroke-width="1.5" marker-start="url(#diamond)"/>
+  <!-- App -> Patch -->
+  <line x1="560" y1="236" x2="760" y2="310" stroke="#333" stroke-width="1.5" marker-start="url(#diamond)"/>
+  <!-- App -> ConvexWindow -->
+  <line x1="620" y1="200" x2="1065" y2="310" stroke="#333" stroke-width="1.5" marker-start="url(#diamond)"/>
+  <!-- MainScene -> Camera -->
+  <line x1="190" y1="470" x2="190" y2="530" stroke="#333" stroke-width="1.5" marker-start="url(#diamond)"/>
+  <!-- MainScene -> MyMesh -->
+  <line x1="190" y1="674" x2="190" y2="730" stroke="#333" stroke-width="1.5" marker-start="url(#diamond)"/>
+  <!-- Gallery -> Style -->
+  <line x1="940" y1="810" x2="980" y2="810" stroke="#333" stroke-width="1.5" marker-start="url(#diamond)"/>
+  <!-- Style -> TextureData -->
+  <line x1="1080" y1="860" x2="1080" y2="900" stroke="#333" stroke-width="1.5" marker-start="url(#diamond)"/>
+
+  <!-- ===== REFERENCE ARROWS ===== -->
+  <!-- GUI -> MainScene -->
+  <line x1="380" y1="380" x2="320" y2="380" stroke="#555" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <!-- Patch -> MyMesh -->
+  <path d="M680 440 L380 440 L380 800 L320 800" fill="none" stroke="#555" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <!-- ConvexWindow -> MyMesh -->
+  <path d="M950 440 L940 440 L940 1040 L190 1040 L190 892" fill="none" stroke="#555" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <!-- FacePicker -> MyMesh (via left) -->
+  <path d="M400 650 L370 650 L370 840 L320 840" fill="none" stroke="#555" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <!-- TextureMapper -> MyMesh (via left) -->
+  <path d="M400 820 L350 820 L350 860 L320 860" fill="none" stroke="#555" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- ===== DEPENDENCY ARROWS (dashed) ===== -->
+  <!-- TexturePainter ..> FacePicker -->
+  <line x1="700" y1="630" x2="640" y2="630" stroke="#999" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#open-arrow)"/>
+  <!-- TexturePainter ..> TextureMapper -->
+  <line x1="700" y1="700" x2="660" y2="780" stroke="#999" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#open-arrow)"/>
+  <!-- TexturePainter ..> Gallery -->
+  <line x1="830" y1="716" x2="830" y2="760" stroke="#999" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#open-arrow)"/>
+  <!-- TexturePainter ..> TextureManager -->
+  <line x1="960" y1="640" x2="980" y2="640" stroke="#999" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#open-arrow)"/>
+
+</svg>

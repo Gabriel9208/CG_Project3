@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="820" viewBox="0 0 960 820" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#185fa5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#0f6e56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#534ab7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="820" fill="#fafafa" rx="8"/>
+
+  <!-- Title -->
+  <text x="480" y="36" text-anchor="middle" font-size="20" font-weight="600" fill="#222">Application Flow</text>
+
+  <!-- ===== MAIN LOOP (Left Column) ===== -->
+  <rect x="30" y="56" width="340" height="530" rx="12" fill="#e6f1fb" stroke="#85b7eb" stroke-width="1" stroke-dasharray="6 3"/>
+  <text x="200" y="80" text-anchor="middle" font-size="13" font-weight="600" fill="#185fa5">Main Loop (App::loop)</text>
+
+  <!-- App::initialize -->
+  <rect x="70" y="96" width="260" height="54" rx="8" fill="#b5d4f4" stroke="#185fa5" stroke-width="1"/>
+  <text x="200" y="118" text-anchor="middle" font-size="13" font-weight="600" fill="#042c53">App::initialize()</text>
+  <text x="200" y="136" text-anchor="middle" font-size="11" fill="#0c447c">GLFW, GLEW, ImGui, OpenGL</text>
+
+  <!-- glfwPollEvents -->
+  <rect x="70" y="178" width="260" height="44" rx="8" fill="#b5d4f4" stroke="#185fa5" stroke-width="1"/>
+  <text x="200" y="206" text-anchor="middle" font-size="13" font-weight="600" fill="#042c53">glfwPollEvents()</text>
+
+  <!-- App::render -->
+  <rect x="70" y="250" width="260" height="54" rx="8" fill="#b5d4f4" stroke="#185fa5" stroke-width="1"/>
+  <text x="200" y="272" text-anchor="middle" font-size="13" font-weight="600" fill="#042c53">App::render()</text>
+  <text x="200" y="290" text-anchor="middle" font-size="11" fill="#0c447c">MainScene + ConvexWindow</text>
+
+  <!-- GUI::render -->
+  <rect x="70" y="332" width="260" height="54" rx="8" fill="#b5d4f4" stroke="#185fa5" stroke-width="1"/>
+  <text x="200" y="354" text-anchor="middle" font-size="13" font-weight="600" fill="#042c53">GUI::render()</text>
+  <text x="200" y="372" text-anchor="middle" font-size="11" fill="#0c447c">ImGui panels + swap buffers</text>
+
+  <!-- Arrows between loop steps -->
+  <line x1="200" y1="150" x2="200" y2="178" stroke="#555" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="200" y1="222" x2="200" y2="250" stroke="#555" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="200" y1="304" x2="200" y2="332" stroke="#555" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Loop-back arrow -->
+  <path d="M70 359 L44 359 L44 200 L70 200" fill="none" stroke="#185fa5" stroke-width="1.2" marker-end="url(#arrow-blue)"/>
+  <text x="30" y="284" text-anchor="middle" font-size="10" fill="#185fa5" transform="rotate(-90 30 284)">loop</text>
+
+  <!-- Terminate -->
+  <rect x="70" y="440" width="260" height="44" rx="8" fill="#d3d1c7" stroke="#5f5e5a" stroke-width="1"/>
+  <text x="200" y="468" text-anchor="middle" font-size="13" font-weight="600" fill="#2c2c2a">App::terminate()</text>
+  <line x1="200" y1="386" x2="200" y2="440" stroke="#555" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="214" y="418" font-size="10" fill="#888">window close</text>
+
+  <!-- ===== RENDER PIPELINE (Bottom Left) ===== -->
+  <rect x="30" y="620" width="460" height="180" rx="12" fill="#eeedfe" stroke="#afa9ec" stroke-width="1" stroke-dasharray="6 3"/>
+  <text x="260" y="644" text-anchor="middle" font-size="13" font-weight="600" fill="#534ab7">Render Pipeline (per frame)</text>
+
+  <rect x="50" y="660" width="130" height="44" rx="6" fill="#cecbf6" stroke="#534ab7" stroke-width="0.8"/>
+  <text x="115" y="678" text-anchor="middle" font-size="11" font-weight="600" fill="#26215c">FaceID Pass</text>
+  <text x="115" y="694" text-anchor="middle" font-size="9" fill="#3c3489">FBO → UIntTexture</text>
+
+  <rect x="200" y="660" width="130" height="44" rx="6" fill="#cecbf6" stroke="#534ab7" stroke-width="0.8"/>
+  <text x="265" y="678" text-anchor="middle" font-size="11" font-weight="600" fill="#26215c">Solid Pass</text>
+  <text x="265" y="694" text-anchor="middle" font-size="9" fill="#3c3489">Phong shader</text>
+
+  <rect x="350" y="660" width="130" height="44" rx="6" fill="#cecbf6" stroke="#534ab7" stroke-width="0.8"/>
+  <text x="415" y="678" text-anchor="middle" font-size="11" font-weight="600" fill="#26215c">Wireframe Pass</text>
+  <text x="415" y="694" text-anchor="middle" font-size="9" fill="#3c3489">Line shader</text>
+
+  <rect x="50" y="720" width="200" height="44" rx="6" fill="#cecbf6" stroke="#534ab7" stroke-width="0.8"/>
+  <text x="150" y="738" text-anchor="middle" font-size="11" font-weight="600" fill="#26215c">Texture Pass</text>
+  <text x="150" y="754" text-anchor="middle" font-size="9" fill="#3c3489">TexturePainter::render</text>
+
+  <rect x="270" y="720" width="200" height="44" rx="6" fill="#cecbf6" stroke="#534ab7" stroke-width="0.8"/>
+  <text x="370" y="738" text-anchor="middle" font-size="11" font-weight="600" fill="#26215c">ConvexWindow Pass</text>
+  <text x="370" y="754" text-anchor="middle" font-size="9" fill="#3c3489">2D parameterization</text>
+
+  <line x1="180" y1="682" x2="200" y2="682" stroke="#534ab7" stroke-width="1" marker-end="url(#arrow-purple)"/>
+  <line x1="330" y1="682" x2="350" y2="682" stroke="#534ab7" stroke-width="1" marker-end="url(#arrow-purple)"/>
+  <line x1="415" y1="704" x2="370" y2="720" stroke="#534ab7" stroke-width="1" marker-end="url(#arrow-purple)"/>
+  <line x1="115" y1="704" x2="150" y2="720" stroke="#534ab7" stroke-width="1" marker-end="url(#arrow-purple)"/>
+
+  <!-- Dashed arrow from App::render to render pipeline -->
+  <path d="M200 304 L200 560 L260 560 L260 620" fill="none" stroke="#534ab7" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#arrow-purple)"/>
+  <text x="216" y="556" font-size="10" fill="#534ab7">calls</text>
+
+  <!-- ===== USER INTERACTION (Right Column) ===== -->
+  <rect x="520" y="56" width="410" height="530" rx="12" fill="#e1f5ee" stroke="#5dcaa5" stroke-width="1" stroke-dasharray="6 3"/>
+  <text x="725" y="80" text-anchor="middle" font-size="13" font-weight="600" fill="#0f6e56">User Interaction (on left click)</text>
+
+  <rect x="560" y="100" width="330" height="44" rx="8" fill="#9fe1cb" stroke="#0f6e56" stroke-width="1"/>
+  <text x="725" y="128" text-anchor="middle" font-size="13" font-weight="600" fill="#04342c">FacePicker::chooseFace()</text>
+
+  <rect x="560" y="176" width="330" height="54" rx="8" fill="#9fe1cb" stroke="#0f6e56" stroke-width="1"/>
+  <text x="725" y="198" text-anchor="middle" font-size="13" font-weight="600" fill="#04342c">Patch::init()</text>
+  <text x="725" y="216" text-anchor="middle" font-size="11" fill="#085041">Build faces, edges, boundary</text>
+
+  <rect x="560" y="262" width="330" height="54" rx="8" fill="#9fe1cb" stroke="#0f6e56" stroke-width="1"/>
+  <text x="725" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#04342c">TextureMapper::Map()</text>
+  <text x="725" y="302" text-anchor="middle" font-size="11" fill="#085041">Chord-length parameterization</text>
+
+  <rect x="560" y="348" width="330" height="54" rx="8" fill="#9fe1cb" stroke="#0f6e56" stroke-width="1"/>
+  <text x="725" y="370" text-anchor="middle" font-size="13" font-weight="600" fill="#04342c">ConvexWindow::updateGraph()</text>
+  <text x="725" y="388" text-anchor="middle" font-size="11" fill="#085041">Update 2D UV display</text>
+
+  <rect x="560" y="434" width="330" height="54" rx="8" fill="#f5c4b3" stroke="#993c1d" stroke-width="1"/>
+  <text x="725" y="456" text-anchor="middle" font-size="13" font-weight="600" fill="#4a1b0c">TexturePainter::update()</text>
+  <text x="725" y="474" text-anchor="middle" font-size="11" fill="#712b13">Prepare textured triangles</text>
+
+  <!-- Arrows for user interaction -->
+  <line x1="725" y1="144" x2="725" y2="176" stroke="#555" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="740" y="164" font-size="10" fill="#0f6e56">on release</text>
+  <line x1="725" y1="230" x2="725" y2="262" stroke="#555" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="725" y1="316" x2="725" y2="348" stroke="#555" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <line x1="725" y1="402" x2="725" y2="434" stroke="#555" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <!-- Dashed arrow from PollEvents to User Interaction -->
+  <path d="M330 200 L440 200 L440 122 L560 122" fill="none" stroke="#0f6e56" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#arrow-teal)"/>
+  <text x="445" y="160" font-size="10" fill="#0f6e56">mouse event</text>
+
+  <!-- ===== GUI TABS (Bottom Right) ===== -->
+  <rect x="520" y="620" width="410" height="120" rx="12" fill="#faece7" stroke="#f0997b" stroke-width="1" stroke-dasharray="6 3"/>
+  <text x="725" y="644" text-anchor="middle" font-size="13" font-weight="600" fill="#993c1d">GUI Tabs (ImGui)</text>
+
+  <rect x="540" y="660" width="110" height="60" rx="6" fill="#f5c4b3" stroke="#993c1d" stroke-width="0.8"/>
+  <text x="595" y="684" text-anchor="middle" font-size="11" font-weight="600" fill="#4a1b0c">Gallery</text>
+  <text x="595" y="700" text-anchor="middle" font-size="9" fill="#712b13">Import / Export</text>
+
+  <rect x="665" y="660" width="110" height="60" rx="6" fill="#f5c4b3" stroke="#993c1d" stroke-width="0.8"/>
+  <text x="720" y="684" text-anchor="middle" font-size="11" font-weight="600" fill="#4a1b0c">Face Picker</text>
+  <text x="720" y="700" text-anchor="middle" font-size="9" fill="#712b13">Set pick range</text>
+
+  <rect x="790" y="660" width="120" height="60" rx="6" fill="#f5c4b3" stroke="#993c1d" stroke-width="0.8"/>
+  <text x="850" y="684" text-anchor="middle" font-size="11" font-weight="600" fill="#4a1b0c">Texture Edit</text>
+  <text x="850" y="700" text-anchor="middle" font-size="9" fill="#712b13">Transform + save</text>
+
+  <!-- Dashed arrow from GUI::render to GUI Tabs -->
+  <path d="M330 359 L490 359 L490 640 L520 640" fill="none" stroke="#993c1d" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+  <text x="496" y="520" font-size="10" fill="#993c1d" transform="rotate(-90 496 520)">draws</text>
+</svg>

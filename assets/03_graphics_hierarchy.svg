@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="820" viewBox="0 0 1100 820" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="inherit" viewBox="0 0 14 14" refX="1" refY="7" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M1 7L13 1L13 13Z" fill="#fff" stroke="#333" stroke-width="1.5"/>
+    </marker>
+    <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L9 5L1 9" fill="none" stroke="#999" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="diamond" viewBox="0 0 12 12" refX="0" refY="6" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 6L6 0L12 6L6 12Z" fill="#333" stroke="#333" stroke-width="0.5"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="820" fill="#fafafa" rx="8"/>
+  <text x="550" y="36" text-anchor="middle" font-size="20" font-weight="600" fill="#222">Graphics Subsystem Class Hierarchy</text>
+
+  <!-- Legend -->
+  <rect x="820" y="52" width="260" height="108" rx="6" fill="#f8f8f8" stroke="#ccc" stroke-width="0.5"/>
+  <text x="836" y="72" font-size="11" font-weight="600" fill="#444">Legend</text>
+  <line x1="836" y1="88" x2="870" y2="88" stroke="#333" stroke-width="1.5" marker-start="url(#inherit)"/>
+  <text x="878" y="92" font-size="10" fill="#666">Inheritance</text>
+  <line x1="836" y1="108" x2="870" y2="108" stroke="#333" stroke-width="1.5" marker-start="url(#diamond)"/>
+  <text x="878" y="112" font-size="10" fill="#666">Composition (owns)</text>
+  <line x1="836" y1="128" x2="870" y2="128" stroke="#999" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#open-arrow)"/>
+  <text x="878" y="132" font-size="10" fill="#666">Dependency (uses)</text>
+  <line x1="836" y1="148" x2="870" y2="148" stroke="#555" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="878" y="152" font-size="10" fill="#666">Reference</text>
+
+  <!-- ===== Section Labels ===== -->
+  <rect x="30" y="56" width="300" height="24" rx="4" fill="#eeedfe" stroke="none"/>
+  <text x="180" y="72" text-anchor="middle" font-size="12" font-weight="600" fill="#534ab7">Shader Hierarchy</text>
+
+  <rect x="390" y="56" width="300" height="24" rx="4" fill="#e6f1fb" stroke="none"/>
+  <text x="540" y="72" text-anchor="middle" font-size="12" font-weight="600" fill="#185fa5">Texture Hierarchy</text>
+
+  <!-- ===== ShaderProgram (Abstract) ===== -->
+  <rect x="40" y="92" width="270" height="136" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="1"/>
+  <rect x="40" y="92" width="270" height="28" rx="8" fill="#cecbf6" stroke="#534ab7" stroke-width="1"/>
+  <rect x="40" y="112" width="270" height="8" fill="#cecbf6" stroke="none"/>
+  <text x="175" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#26215c">ShaderProgram</text>
+  <text x="175" y="126" text-anchor="middle" font-size="9" fill="#3c3489" font-style="italic">«abstract»</text>
+  <line x1="40" y1="132" x2="310" y2="132" stroke="#534ab7" stroke-width="0.5"/>
+  <text x="52" y="148" font-size="10" fill="#3c3489"># program: unsigned int</text>
+  <line x1="40" y1="156" x2="310" y2="156" stroke="#534ab7" stroke-width="0.5"/>
+  <text x="52" y="172" font-size="10" fill="#3c3489">+ ReadShader(): const GLchar*</text>
+  <text x="52" y="186" font-size="10" fill="#3c3489">+ use()* / unUse()</text>
+  <text x="52" y="200" font-size="10" fill="#3c3489">+ load(ShaderInfo*)* : GLuint</text>
+  <text x="52" y="214" font-size="10" fill="#3c3489">+ getId(): uint</text>
+
+  <!-- GraphicShader -->
+  <rect x="40" y="290" width="130" height="90" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="1"/>
+  <rect x="40" y="290" width="130" height="24" rx="8" fill="#cecbf6" stroke="#534ab7" stroke-width="1"/>
+  <rect x="40" y="306" width="130" height="8" fill="#cecbf6" stroke="none"/>
+  <text x="105" y="308" text-anchor="middle" font-size="12" font-weight="700" fill="#26215c">GraphicShader</text>
+  <line x1="40" y1="320" x2="170" y2="320" stroke="#534ab7" stroke-width="0.5"/>
+  <text x="52" y="338" font-size="10" fill="#3c3489">+ load(ShaderInfo*)</text>
+  <text x="52" y="354" font-size="10" fill="#3c3489">+ use()</text>
+  <text x="52" y="370" font-size="10" fill="#3c3489">  (VP + FP pair)</text>
+
+  <!-- ComputeShader -->
+  <rect x="190" y="290" width="130" height="106" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="1"/>
+  <rect x="190" y="290" width="130" height="24" rx="8" fill="#cecbf6" stroke="#534ab7" stroke-width="1"/>
+  <rect x="190" y="306" width="130" height="8" fill="#cecbf6" stroke="none"/>
+  <text x="255" y="308" text-anchor="middle" font-size="12" font-weight="700" fill="#26215c">ComputeShader</text>
+  <line x1="190" y1="320" x2="320" y2="320" stroke="#534ab7" stroke-width="0.5"/>
+  <text x="202" y="338" font-size="10" fill="#3c3489">- numGroups X/Y/Z</text>
+  <line x1="190" y1="346" x2="320" y2="346" stroke="#534ab7" stroke-width="0.5"/>
+  <text x="202" y="364" font-size="10" fill="#3c3489">+ load(file): GLuint</text>
+  <text x="202" y="378" font-size="10" fill="#3c3489">+ compute()</text>
+  <text x="202" y="392" font-size="10" fill="#3c3489">+ setGroupAmount()</text>
+
+  <!-- Inheritance arrows (Shader) -->
+  <line x1="105" y1="290" x2="140" y2="228" stroke="#333" stroke-width="1.5" marker-start="url(#inherit)"/>
+  <line x1="255" y1="290" x2="220" y2="228" stroke="#333" stroke-width="1.5" marker-start="url(#inherit)"/>
+
+  <!-- ===== Texture (Base) ===== -->
+  <rect x="400" y="92" width="260" height="152" rx="8" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
+  <rect x="400" y="92" width="260" height="28" rx="8" fill="#85b7eb" stroke="#185fa5" stroke-width="1"/>
+  <rect x="400" y="112" width="260" height="8" fill="#85b7eb" stroke="none"/>
+  <text x="530" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#042c53">Texture</text>
+  <line x1="400" y1="126" x2="660" y2="126" stroke="#185fa5" stroke-width="0.5"/>
+  <text x="412" y="142" font-size="10" fill="#0c447c"># id: GLuint</text>
+  <text x="412" y="156" font-size="10" fill="#0c447c"># width, height, channels: int</text>
+  <line x1="400" y1="164" x2="660" y2="164" stroke="#185fa5" stroke-width="0.5"/>
+  <text x="412" y="180" font-size="10" fill="#0c447c">+ LoadTexture(string): GLuint</text>
+  <text x="412" y="194" font-size="10" fill="#0c447c">+ LoadCubeMap(vector): GLuint</text>
+  <text x="412" y="208" font-size="10" fill="#0c447c">+ bind(uint, GLint)</text>
+  <text x="412" y="222" font-size="10" fill="#0c447c">+ getId(): GLuint</text>
+
+  <!-- ColorTexture -->
+  <rect x="400" y="310" width="120" height="80" rx="8" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
+  <rect x="400" y="310" width="120" height="24" rx="8" fill="#85b7eb" stroke="#185fa5" stroke-width="1"/>
+  <rect x="400" y="326" width="120" height="8" fill="#85b7eb" stroke="none"/>
+  <text x="460" y="328" text-anchor="middle" font-size="11" font-weight="700" fill="#042c53">ColorTexture</text>
+  <line x1="400" y1="340" x2="520" y2="340" stroke="#185fa5" stroke-width="0.5"/>
+  <text x="412" y="358" font-size="10" fill="#0c447c">+ setup(w, h)</text>
+  <text x="412" y="374" font-size="10" fill="#0c447c">+ resize(w, h)</text>
+
+  <!-- UnsignedIntTexture -->
+  <rect x="540" y="310" width="140" height="80" rx="8" fill="#e6f1fb" stroke="#185fa5" stroke-width="1"/>
+  <rect x="540" y="310" width="140" height="24" rx="8" fill="#85b7eb" stroke="#185fa5" stroke-width="1"/>
+  <rect x="540" y="326" width="140" height="8" fill="#85b7eb" stroke="none"/>
+  <text x="610" y="328" text-anchor="middle" font-size="11" font-weight="700" fill="#042c53">UnsignedIntTexture</text>
+  <line x1="540" y1="340" x2="680" y2="340" stroke="#185fa5" stroke-width="0.5"/>
+  <text x="552" y="358" font-size="10" fill="#0c447c">+ setup(w, h)</text>
+  <text x="552" y="374" font-size="10" fill="#0c447c">+ resize(w, h)</text>
+
+  <!-- Inheritance arrows (Texture) -->
+  <line x1="460" y1="310" x2="490" y2="244" stroke="#333" stroke-width="1.5" marker-start="url(#inherit)"/>
+  <line x1="610" y1="310" x2="575" y2="244" stroke="#333" stroke-width="1.5" marker-start="url(#inherit)"/>
+
+  <!-- ===== Buffer Hierarchy ===== -->
+  <rect x="30" y="440" width="280" height="24" rx="4" fill="#e1f5ee" stroke="none"/>
+  <text x="170" y="456" text-anchor="middle" font-size="12" font-weight="600" fill="#0f6e56">Buffer Hierarchy</text>
+
+  <!-- StorageBuffer<T> -->
+  <rect x="30" y="476" width="280" height="136" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1"/>
+  <rect x="30" y="476" width="280" height="28" rx="8" fill="#9fe1cb" stroke="#0f6e56" stroke-width="1"/>
+  <rect x="30" y="496" width="280" height="8" fill="#9fe1cb" stroke="none"/>
+  <text x="170" y="496" text-anchor="middle" font-size="13" font-weight="700" fill="#04342c">StorageBuffer&lt;T&gt;</text>
+  <text x="170" y="510" text-anchor="middle" font-size="9" fill="#085041" font-style="italic">«abstract template»</text>
+  <line x1="30" y1="516" x2="310" y2="516" stroke="#0f6e56" stroke-width="0.5"/>
+  <text x="42" y="532" font-size="10" fill="#085041"># id: GLuint</text>
+  <text x="42" y="546" font-size="10" fill="#085041"># size: unsigned int</text>
+  <line x1="30" y1="554" x2="310" y2="554" stroke="#0f6e56" stroke-width="0.5"/>
+  <text x="42" y="570" font-size="10" fill="#085041">+ initialize()* / bind()* / unbind()*</text>
+  <text x="42" y="584" font-size="10" fill="#085041">+ copyAndWrite() «static»</text>
+  <text x="42" y="598" font-size="10" fill="#085041">+ getSize() / getId()</text>
+
+  <!-- VBO<T> -->
+  <rect x="30" y="670" width="130" height="100" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1"/>
+  <rect x="30" y="670" width="130" height="24" rx="8" fill="#9fe1cb" stroke="#0f6e56" stroke-width="1"/>
+  <rect x="30" y="686" width="130" height="8" fill="#9fe1cb" stroke="none"/>
+  <text x="95" y="688" text-anchor="middle" font-size="12" font-weight="700" fill="#04342c">VBO&lt;T&gt;</text>
+  <line x1="30" y1="700" x2="160" y2="700" stroke="#0f6e56" stroke-width="0.5"/>
+  <text x="42" y="718" font-size="10" fill="#085041">+ initialize()</text>
+  <text x="42" y="734" font-size="10" fill="#085041">+ setData()</text>
+  <text x="42" y="750" font-size="10" fill="#085041">+ setSubData()</text>
+
+  <!-- SSBO<T> -->
+  <rect x="180" y="670" width="130" height="100" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="1"/>
+  <rect x="180" y="670" width="130" height="24" rx="8" fill="#9fe1cb" stroke="#0f6e56" stroke-width="1"/>
+  <rect x="180" y="686" width="130" height="8" fill="#9fe1cb" stroke="none"/>
+  <text x="245" y="688" text-anchor="middle" font-size="12" font-weight="700" fill="#04342c">SSBO&lt;T&gt;</text>
+  <line x1="180" y1="700" x2="310" y2="700" stroke="#0f6e56" stroke-width="0.5"/>
+  <text x="192" y="718" font-size="10" fill="#085041">- bindingPoint: uint</text>
+  <text x="192" y="734" font-size="10" fill="#085041">+ writeRange()</text>
+  <text x="192" y="750" font-size="10" fill="#085041">+ setData() / setSize()</text>
+
+  <!-- Inheritance arrows (Buffer) -->
+  <line x1="95" y1="670" x2="130" y2="612" stroke="#333" stroke-width="1.5" marker-start="url(#inherit)"/>
+  <line x1="245" y1="670" x2="210" y2="612" stroke="#333" stroke-width="1.5" marker-start="url(#inherit)"/>
+
+  <!-- ===== Standalone Buffers ===== -->
+  <rect x="380" y="440" width="700" height="24" rx="4" fill="#faeeda" stroke="none"/>
+  <text x="730" y="456" text-anchor="middle" font-size="12" font-weight="600" fill="#854f0b">Standalone Buffer Classes</text>
+
+  <!-- VAO -->
+  <rect x="380" y="476" width="150" height="80" rx="8" fill="#faeeda" stroke="#854f0b" stroke-width="1"/>
+  <rect x="380" y="476" width="150" height="24" rx="8" fill="#fac775" stroke="#854f0b" stroke-width="1"/>
+  <rect x="380" y="492" width="150" height="8" fill="#fac775" stroke="none"/>
+  <text x="455" y="494" text-anchor="middle" font-size="13" font-weight="700" fill="#412402">VAO</text>
+  <line x1="380" y1="506" x2="530" y2="506" stroke="#854f0b" stroke-width="0.5"/>
+  <text x="392" y="522" font-size="10" fill="#633806">- id: GLuint</text>
+  <line x1="380" y1="530" x2="530" y2="530" stroke="#854f0b" stroke-width="0.5"/>
+  <text x="392" y="546" font-size="10" fill="#633806">+ bind() / unbind()</text>
+
+  <!-- EBO -->
+  <rect x="550" y="476" width="160" height="96" rx="8" fill="#faeeda" stroke="#854f0b" stroke-width="1"/>
+  <rect x="550" y="476" width="160" height="24" rx="8" fill="#fac775" stroke="#854f0b" stroke-width="1"/>
+  <rect x="550" y="492" width="160" height="8" fill="#fac775" stroke="none"/>
+  <text x="630" y="494" text-anchor="middle" font-size="13" font-weight="700" fill="#412402">EBO</text>
+  <line x1="550" y1="506" x2="710" y2="506" stroke="#854f0b" stroke-width="0.5"/>
+  <text x="562" y="522" font-size="10" fill="#633806">- id: GLuint, count: uint</text>
+  <line x1="550" y1="530" x2="710" y2="530" stroke="#854f0b" stroke-width="0.5"/>
+  <text x="562" y="546" font-size="10" fill="#633806">+ initialize() / bind()</text>
+  <text x="562" y="562" font-size="10" fill="#633806">+ copyAndWrite() «static»</text>
+
+  <!-- UBO -->
+  <rect x="730" y="476" width="170" height="96" rx="8" fill="#faeeda" stroke="#854f0b" stroke-width="1"/>
+  <rect x="730" y="476" width="170" height="24" rx="8" fill="#fac775" stroke="#854f0b" stroke-width="1"/>
+  <rect x="730" y="492" width="170" height="8" fill="#fac775" stroke="none"/>
+  <text x="815" y="494" text-anchor="middle" font-size="13" font-weight="700" fill="#412402">UBO</text>
+  <line x1="730" y1="506" x2="900" y2="506" stroke="#854f0b" stroke-width="0.5"/>
+  <text x="742" y="522" font-size="10" fill="#633806">- id: GLuint, size: uint</text>
+  <line x1="730" y1="530" x2="900" y2="530" stroke="#854f0b" stroke-width="0.5"/>
+  <text x="742" y="546" font-size="10" fill="#633806">+ fillInData()</text>
+  <text x="742" y="562" font-size="10" fill="#633806">+ associateWithShaderBlock()</text>
+
+  <!-- FBO -->
+  <rect x="920" y="476" width="150" height="80" rx="8" fill="#faeeda" stroke="#854f0b" stroke-width="1"/>
+  <rect x="920" y="476" width="150" height="24" rx="8" fill="#fac775" stroke="#854f0b" stroke-width="1"/>
+  <rect x="920" y="492" width="150" height="8" fill="#fac775" stroke="none"/>
+  <text x="995" y="494" text-anchor="middle" font-size="13" font-weight="700" fill="#412402">FBO</text>
+  <line x1="920" y1="506" x2="1070" y2="506" stroke="#854f0b" stroke-width="0.5"/>
+  <text x="932" y="522" font-size="10" fill="#633806">- id: GLuint</text>
+  <line x1="920" y1="530" x2="1070" y2="530" stroke="#854f0b" stroke-width="0.5"/>
+  <text x="932" y="546" font-size="10" fill="#633806">+ bind() / unbind() / copy()</text>
+
+  <!-- ===== Usage by rendering classes ===== -->
+  <rect x="380" y="630" width="700" height="24" rx="4" fill="#f1efe8" stroke="none"/>
+  <text x="730" y="646" text-anchor="middle" font-size="12" font-weight="600" fill="#5f5e5a">Used by rendering classes</text>
+
+  <rect x="380" y="670" width="200" height="80" rx="8" fill="#f1efe8" stroke="#888780" stroke-width="1"/>
+  <rect x="380" y="670" width="200" height="24" rx="8" fill="#d3d1c7" stroke="#888780" stroke-width="1"/>
+  <rect x="380" y="686" width="200" height="8" fill="#d3d1c7" stroke="none"/>
+  <text x="480" y="688" text-anchor="middle" font-size="13" font-weight="700" fill="#2c2c2a">MyMesh</text>
+  <line x1="380" y1="700" x2="580" y2="700" stroke="#888780" stroke-width="0.5"/>
+  <text x="392" y="716" font-size="10" fill="#444441">VAO, VBO, UBO, FBO, EBO</text>
+  <text x="392" y="732" font-size="10" fill="#444441">GraphicShader ×3, UIntTexture</text>
+
+  <rect x="600" y="670" width="200" height="80" rx="8" fill="#f1efe8" stroke="#888780" stroke-width="1"/>
+  <rect x="600" y="670" width="200" height="24" rx="8" fill="#d3d1c7" stroke="#888780" stroke-width="1"/>
+  <rect x="600" y="686" width="200" height="8" fill="#d3d1c7" stroke="none"/>
+  <text x="700" y="688" text-anchor="middle" font-size="13" font-weight="700" fill="#2c2c2a">TexturePainter</text>
+  <line x1="600" y1="700" x2="800" y2="700" stroke="#888780" stroke-width="0.5"/>
+  <text x="612" y="716" font-size="10" fill="#444441">VAO, VBO ×3, UBO</text>
+  <text x="612" y="732" font-size="10" fill="#444441">GraphicShader ×1</text>
+
+  <rect x="820" y="670" width="240" height="80" rx="8" fill="#f1efe8" stroke="#888780" stroke-width="1"/>
+  <rect x="820" y="670" width="240" height="24" rx="8" fill="#d3d1c7" stroke="#888780" stroke-width="1"/>
+  <rect x="820" y="686" width="240" height="8" fill="#d3d1c7" stroke="none"/>
+  <text x="940" y="688" text-anchor="middle" font-size="13" font-weight="700" fill="#2c2c2a">ConvexWindow</text>
+  <line x1="820" y1="700" x2="1060" y2="700" stroke="#888780" stroke-width="0.5"/>
+  <text x="832" y="716" font-size="10" fill="#444441">VAO ×2, VBO ×2, FBO</text>
+  <text x="832" y="732" font-size="10" fill="#444441">GraphicShader ×2, ColorTexture</text>
+
+  <!-- Dashed usage arrows from rendering classes up to buffer/shader classes -->
+  <line x1="480" y1="670" x2="455" y2="556" stroke="#999" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#open-arrow)"/>
+  <line x1="500" y1="670" x2="630" y2="572" stroke="#999" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#open-arrow)"/>
+  <line x1="440" y1="670" x2="120" y2="380" stroke="#999" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#open-arrow)"/>
+  <line x1="470" y1="670" x2="610" y2="390" stroke="#999" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#open-arrow)"/>
+
+  <line x1="700" y1="670" x2="455" y2="556" stroke="#999" stroke-width="0.8" stroke-dasharray="5 3"/>
+  <line x1="700" y1="670" x2="105" y2="380" stroke="#999" stroke-width="0.8" stroke-dasharray="5 3"/>
+
+  <line x1="940" y1="670" x2="995" y2="556" stroke="#999" stroke-width="0.8" stroke-dasharray="5 3"/>
+  <line x1="940" y1="670" x2="460" y2="390" stroke="#999" stroke-width="0.8" stroke-dasharray="5 3"/>
+  <line x1="940" y1="670" x2="105" y2="380" stroke="#999" stroke-width="0.8" stroke-dasharray="5 3"/>
+</svg>
