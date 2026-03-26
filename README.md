@@ -4,13 +4,13 @@
 This project is a C++ application for viewing 3D meshes and performing texture mapping and painting operations. It utilizes OpenGL for rendering and ImGui for the user interface. The application allows users to select faces on a mesh, create patches, map textures to those patches, and paint textures onto the mesh.
 
 ## Flow Chart
-![Flow Chart](assets\01_application_flow.svg)
+![Flow Chart](assets/01_application_flow.svg)
 
 ## The Main Application Class Diagram
-![Application Class Diagram](assets\02_class_diagram.svg)
+![Application Class Diagram](assets/02_class_diagram.svg)
 
 ## Graphics Related Class Diagram
-![Application Class Diagram](assets\03_graphics_hierarchy.svg)
+![Application Class Diagram](assets/03_graphics_hierarchy.svg)
 
 ## Features
 - **3D Mesh Viewing:** Load and view OBJ models (Default: Armadillo).
